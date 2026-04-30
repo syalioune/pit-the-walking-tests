@@ -1,0 +1,15 @@
+{
+  "theme": "black",
+  "highlightTheme": "monokai",
+  "css": "theme.css",
+  "separator": "^\\r?\\n---\\r?\\n$",
+  "verticalSeparator": "^\\r?\\n--\\r?\\n$",
+  "revealOptions": {
+    "transition": "fade",
+    "backgroundTransition": "fade",
+    "hash": true,
+    "controls": true,
+    "progress": true,
+    "slideNumber": "c/t"
+  }
+}

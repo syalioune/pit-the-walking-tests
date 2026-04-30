@@ -1,0 +1,128 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Only one Pages deployment at a time. Don't cancel an in-flight one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build slides + reports
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # ---------- Java: tests, JaCoCo, PIT ----------
+      - name: Maven verify (tests + JaCoCo)
+        working-directory: code
+        run: mvn -B -ntp verify
+
+      - name: Maven PIT mutation report
+        working-directory: code
+        run: mvn -B -ntp -Ppit verify -DskipTests=false
+
+      # ---------- Slides: reveal-md static build ----------
+      - name: Install reveal-md
+        working-directory: slides
+        run: npm install --no-audit --no-fund
+
+      - name: Build EN deck
+        working-directory: slides
+        run: npm run build:en
+
+      - name: Build FR deck
+        working-directory: slides
+        run: npm run build:fr
+
+      # ---------- Assemble the Pages site ----------
+      - name: Assemble site/
+        run: |
+          set -euo pipefail
+          mkdir -p site site/fr site/jacoco site/pit
+
+          # English deck at the root — rename en.html → index.html
+          cp -r slides/_site/en/. site/
+          if [ -f site/en.html ] && [ ! -f site/index.html ]; then
+            mv site/en.html site/index.html
+          fi
+
+          # French deck under /fr/
+          cp -r slides/_site/fr/. site/fr/
+          if [ -f site/fr/fr.html ] && [ ! -f site/fr/index.html ]; then
+            mv site/fr/fr.html site/fr/index.html
+          fi
+
+          # Coverage + mutation reports
+          cp -r code/target/site/jacoco/. site/jacoco/
+          cp -r code/target/pit-reports/.  site/pit/
+
+          # Zombie-themed favicon — copy alongside each deck and inject the link tag
+          cp slides/favicon.svg site/favicon.svg
+          cp slides/favicon.svg site/fr/favicon.svg
+          for html in site/*.html site/fr/*.html; do
+            [ -f "$html" ] || continue
+            grep -q 'rel="icon"' "$html" || \
+              sed -i 's|</head>|<link rel="icon" type="image/svg+xml" href="favicon.svg"></head>|' "$html"
+          done
+
+          # Friendly landing fallback if reveal-md output layout changes
+          if [ ! -f site/index.html ]; then
+            cat > site/index.html <<'HTML'
+          <!doctype html>
+          <meta charset="utf-8">
+          <title>The Walking Tests</title>
+          <link rel="icon" type="image/svg+xml" href="favicon.svg">
+          <ul>
+            <li><a href="./en.html">English deck</a></li>
+            <li><a href="./fr/">French deck</a></li>
+            <li><a href="./jacoco/">JaCoCo coverage</a></li>
+            <li><a href="./pit/">PIT mutation report</a></li>
+          </ul>
+          HTML
+          fi
+
+          ls -la site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

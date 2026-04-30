@@ -1,0 +1,43 @@
+The slide deck and accompanying prose in this directory — including
+en.md, fr.md, theme.css, favicon.svg, and any embedded images or text —
+are released under:
+
+    Creative Commons Attribution-NonCommercial 4.0 International
+    (CC BY-NC 4.0)
+
+    https://creativecommons.org/licenses/by-nc/4.0/
+
+Copyright © 2026 Alioune SY.
+
+You are free to:
+
+  * Share — copy and redistribute the material in any medium or format.
+  * Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+
+  * Attribution — You must give appropriate credit to "Alioune SY",
+    provide a link to https://github.com/syalioune/pit-the-walking-tests,
+    and indicate if changes were made. You may do so in any reasonable
+    manner, but not in any way that suggests the licensor endorses you
+    or your use.
+  * NonCommercial — You may not use the material for commercial
+    purposes. Paid training, paid conference recordings sold to
+    attendees, sponsored corporate workshops, and similar uses are
+    NOT permitted without explicit written permission from the author.
+
+No additional restrictions — You may not apply legal terms or
+technological measures that legally restrict others from doing anything
+the license permits.
+
+Notices:
+
+  * Source code in the sibling `code/` directory is licensed separately
+    under the Apache License, Version 2.0 — see the top-level LICENSE
+    file. The CC BY-NC license here does NOT apply to that code.
+  * Third-party trademarks (PIT, JUnit, Mockito, AssertJ, JaCoCo, etc.)
+    are the property of their respective owners and are used here for
+    descriptive/educational purposes only.
+
+The above is a human-readable summary. The full legal text governs and
+is available at the URL above.

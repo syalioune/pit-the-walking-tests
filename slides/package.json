@@ -1,0 +1,17 @@
+{
+  "name": "pit-the-walking-tests-slides",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reveal-md deck for the 'Walking Tests' PIT mutation testing quickie (EN + FR).",
+  "scripts": {
+    "start": "reveal-md . --css theme.css --highlight-theme monokai --watch",
+    "en": "reveal-md en.md --css theme.css --highlight-theme monokai --watch",
+    "fr": "reveal-md fr.md --css theme.css --highlight-theme monokai --watch",
+    "build:en": "reveal-md en.md --css theme.css --highlight-theme monokai --static _site/en --absolute-url ./",
+    "build:fr": "reveal-md fr.md --css theme.css --highlight-theme monokai --static _site/fr --absolute-url ./",
+    "build": "npm run build:en && npm run build:fr"
+  },
+  "devDependencies": {
+    "reveal-md": "^6.1.3"
+  }
+}

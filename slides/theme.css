@@ -1,0 +1,217 @@
+/* =====================================================
+   THE WALKING TESTS — "Survival Field Manual" theme
+   Bone-white text on a sickly-green/black backdrop,
+   blood-red accents, hazard-yellow biohazard warnings.
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Special+Elite&family=JetBrains+Mono:wght@400;700&display=swap');
+
+:root {
+    --bone:        #e8e0c8;
+    --bone-soft:   #b8b09a;
+    --rot-bg:      #0b0e0a;
+    --rot-bg-2:    #131a12;
+    --bile:        #7cb342;
+    --bile-dim:    #4f7a2a;
+    --blood:       #c62828;
+    --blood-dim:   #7a1010;
+    --hazard:      #fbc02d;
+    --steel:       #5fa8c7;
+
+    --r-main-font:        'Special Elite', 'Courier New', monospace;
+    --r-heading-font:     'Special Elite', 'Courier New', monospace;
+    --r-main-font-size:   35px;
+    --r-main-color:       var(--bone);
+    --r-heading-color:    var(--bone);
+    --r-link-color:       var(--steel);
+    --r-background-color: var(--rot-bg);
+}
+
+.reveal-viewport {
+    background:
+        radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.85) 100%),
+        linear-gradient(180deg, var(--rot-bg-2) 0%, var(--rot-bg) 100%);
+    background-attachment: fixed;
+}
+.reveal-viewport::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            rgba(255,255,255,0.015) 0px,
+            rgba(255,255,255,0.015) 1px,
+            transparent 1px,
+            transparent 3px
+        );
+    pointer-events: none;
+    z-index: 1;
+    mix-blend-mode: overlay;
+}
+
+.reveal {
+    color: var(--bone);
+    font-family: var(--r-main-font);
+}
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: var(--r-heading-font);
+    color: var(--bone);
+    letter-spacing: 0.02em;
+    text-transform: none;
+    text-shadow: 0 2px 0 #000, 0 0 18px rgba(124, 179, 66, 0.15);
+}
+.reveal h1 { font-size: 1.8em; line-height: 1.05; }
+.reveal h2 { font-size: 1.25em; }
+.reveal h3 { font-size: 0.95em; color: var(--bone-soft); }
+
+.reveal a { color: var(--steel); }
+.reveal a:hover { color: var(--bile); }
+
+.reveal code {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    color: var(--bile);
+    background: rgba(0,0,0,0.4);
+    padding: 0 0.25em;
+    border-radius: 3px;
+}
+.reveal pre { width: 100%; box-shadow: none; }
+.reveal pre code {
+    color: inherit;
+    background: #0a0c08;
+    border: 1px solid var(--bile-dim);
+    border-radius: 4px;
+    padding: 1em;
+    font-size: 0.48em;
+    line-height: 1.4;
+}
+
+.reveal ul, .reveal ol { width: 95%; margin: 0 auto; }
+.reveal li { margin: 0.35em 0; font-size: 0.75em; }
+.reveal strong { color: var(--bone); }
+.reveal em { color: var(--bone-soft); }
+
+.reveal section table {
+    font-size: 0.44em;
+    margin: 0.6em auto;
+    border-collapse: collapse;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid var(--bile-dim);
+}
+.reveal section table th {
+    background: linear-gradient(180deg, #1a2415 0%, #0e1409 100%);
+    color: var(--bile);
+    border-bottom: 2px solid var(--bile-dim);
+    padding: 0.5em 0.8em;
+    text-align: left;
+    font-family: 'Special Elite', monospace;
+}
+.reveal section table td {
+    padding: 0.4em 0.8em;
+    border-top: 1px dashed rgba(124, 179, 66, 0.18);
+}
+
+.reveal .tagline {
+    font-size: 0.75em;
+    color: var(--bone-soft);
+    font-style: italic;
+    letter-spacing: 0.05em;
+}
+.reveal .act-tag {
+    color: var(--blood);
+    letter-spacing: 0.4em;
+    font-size: 0.42em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.8em;
+    font-family: 'Special Elite', monospace;
+    border-bottom: 1px solid var(--blood-dim);
+    padding-bottom: 0.4em;
+}
+.reveal .refrain {
+    color: var(--bile);
+    font-style: italic;
+    margin-top: 1em;
+    text-shadow: 0 0 8px rgba(124, 179, 66, 0.4);
+}
+.reveal .horde     { color: var(--blood); font-weight: 700; text-shadow: 0 0 8px rgba(198,40,40,0.5); }
+.reveal .alive     { color: var(--bile);  font-weight: 700; }
+.reveal .biohazard { color: var(--hazard); }
+.reveal .punchline { font-size: 1.05em; margin-top: 0.6em; }
+.reveal .small     { font-size: 0.7em; color: var(--bone-soft); }
+.reveal code.nowrap,
+.reveal .nowrap { white-space: nowrap; word-break: keep-all; overflow-wrap: normal; }
+
+.reveal section.title h1 {
+    font-family: 'Creepster', 'Special Elite', cursive;
+    font-size: 3.0em;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
+    color: var(--bone);
+    text-shadow:
+        0 0 4px var(--bile),
+        0 0 22px rgba(124, 179, 66, 0.35),
+        3px 3px 0 #000;
+}
+.reveal section.title h1 .blood {
+    color: var(--blood);
+    text-shadow:
+        0 0 4px var(--blood),
+        0 0 22px rgba(198, 40, 40, 0.55),
+        3px 3px 0 #000;
+}
+.reveal section.title h3 {
+    color: var(--bone-soft);
+    font-family: 'Special Elite', monospace;
+    font-size: 1.1em;
+    margin-top: 0.4em;
+}
+
+.reveal .horde-meter td.cov {
+    color: var(--bile);
+    font-weight: 700;
+    text-align: center;
+}
+.reveal .horde-meter td.mut {
+    color: var(--blood);
+    font-weight: 700;
+    text-align: center;
+}
+.reveal .horde-meter tr:last-child td {
+    border-top: 2px solid var(--blood);
+}
+.reveal .horde-meter tr:last-child td.cov,
+.reveal .horde-meter tr:last-child td.mut {
+    font-size: 1.1em;
+}
+
+.reveal .quarantine {
+    display: inline-block;
+    margin: 0.8em 0;
+    padding: 0.3em 1.2em;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--hazard) 0 12px,
+        #000 12px 24px
+    );
+    color: #000;
+    font-family: 'Special Elite', monospace;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-size: 0.6em;
+    transform: rotate(-1.5deg);
+}
+
+.reveal .fragment.fade-in.visible { color: inherit; }
+
+.reveal .slide-number {
+    background: rgba(0,0,0,0.6);
+    color: var(--bone-soft);
+    font-family: 'Special Elite', monospace;
+}
+
+/* Two-column layout used by the bestiary / playbook slides */
+.reveal .cols { display: flex; gap: 1.4em; align-items: flex-start; }
+.reveal .cols > div { flex: 1; }
+.reveal .cols h3 { margin-top: 0; color: var(--bile); font-size: 0.95em; }

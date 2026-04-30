@@ -1,0 +1,31 @@
+# Maven
+**/target/
+**/.mvn/
+**/*.class
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+**/.project
+**/.classpath
+**/.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Slides — reveal-md
+slides/node_modules/
+slides/_site/
+
+# Claude Code — track shared settings, ignore local overrides
+.claude/settings.local.json
+
+# Working notes
+PLAN.md
