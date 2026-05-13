@@ -37,7 +37,11 @@ Refrain "Green ≠ Alive" gets dropped after every act.
 - github.com/**syalioune**
 - Repo: `github.com/syalioune/pit-the-walking-tests`
 
-<p class="small" style="margin-top: 2em;">[ QR code goes here ]</p>
+<div class="qr">
+    <img src="repo-qr.svg" alt="QR code to github.com/syalioune/pit-the-walking-tests">
+</div>
+
+<p class="qr-caption">scan to clone</p>
 
 ---
 

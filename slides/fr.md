@@ -37,7 +37,11 @@ Le refrain « Green ≠ Alive » tombe après chaque acte.
 - github.com/**syalioune**
 - Repo : `github.com/syalioune/pit-the-walking-tests`
 
-<p class="small" style="margin-top: 2em;">[ QR code ici ]</p>
+<div class="qr">
+    <img src="repo-qr.svg" alt="QR code vers github.com/syalioune/pit-the-walking-tests">
+</div>
+
+<p class="qr-caption">scannez pour cloner</p>
 
 ---
 

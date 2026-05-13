@@ -215,3 +215,15 @@
 .reveal .cols { display: flex; gap: 1.4em; align-items: flex-start; }
 .reveal .cols > div { flex: 1; }
 .reveal .cols h3 { margin-top: 0; color: var(--bile); font-size: 0.95em; }
+
+/* QR code card — kept white-on-black for scannability */
+.reveal .qr {
+    display: inline-block;
+    margin-top: 1.2em;
+    padding: 0.6em;
+    background: var(--bone);
+    border: 2px solid var(--bile-dim);
+    box-shadow: 0 0 18px rgba(124, 179, 66, 0.25);
+}
+.reveal .qr img { display: block; width: 180px; height: 180px; image-rendering: pixelated; }
+.reveal .qr-caption { font-size: 0.55em; color: var(--bone-soft); letter-spacing: 0.2em; margin-top: 0.4em; }
